@@ -21,13 +21,16 @@ in
     stateVersion = "26.05";
   };
 
-  # No automatic suspend on mains power (Plasma's default suspends after 15 min
-  # idle). Written into powerdevilrc with kwriteconfig6 rather than managed as a
-  # file, so System Settings can still change the other power options. Manual
-  # Sleep from the menu still works.
+  # No automatic suspend, dimming or screen-off on mains power (Plasma's
+  # defaults: dim at 5 min, screen off at 10, suspend at 15). Written into
+  # powerdevilrc with kwriteconfig6 rather than managed as a file, so System
+  # Settings can still change the other power options. Manual Sleep from the
+  # menu still works.
   home.activation.noAutoSuspend = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file powerdevilrc \
-      --group AC --group SuspendAndShutdown --key AutoSuspendAction 0
+    kw=${pkgs.kdePackages.kconfig}/bin/kwriteconfig6
+    run $kw --file powerdevilrc --group AC --group SuspendAndShutdown --key AutoSuspendAction 0
+    run $kw --file powerdevilrc --group AC --group Display --key DimDisplayWhenIdle false
+    run $kw --file powerdevilrc --group AC --group Display --key TurnOffDisplayWhenIdle false
   '';
 
   # CLI tools the Mac gets from Homebrew (modules/macos/homebrew.nix) or

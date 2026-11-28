@@ -53,7 +53,7 @@ Desktop extras, set once by hand (no plasma-manager yet):
   Add New > Command or Script: `vicinae toggle`, for instance on `Meta+Space`. KRunner stays on `Alt+Space`.
 - **Tiling (yabai-like):** Krohnkite, enabled in System Settings > Window Management > KWin Scripts.
 - Discover is removed: it cannot install NixOS packages.
-- **No automatic suspend:** `hosts/sanctuary/home.nix` sets `AutoSuspendAction=0` (AC) in `powerdevilrc` at each switch; manual Sleep still works.
+- **No automatic suspend or screen-off:** `hosts/sanctuary/home.nix` sets `AutoSuspendAction=0`, `DimDisplayWhenIdle=false` and `TurnOffDisplayWhenIdle=false` (AC) in `powerdevilrc` at each switch; manual Sleep still works.
 
 ## Daily use
 
