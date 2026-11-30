@@ -3,9 +3,6 @@ export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/opt/X11/bin:$PATH"
 
-# .NET
-export PATH="$PATH:/usr/local/share/dotnet"
-
 # Flutter
 # export PATH="$PATH:/Users/morgan/Documents/02-dev/05-tools/flutter/bin"
 # export PATH="$PATH":"$HOME/.pub-cache/bin"

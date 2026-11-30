@@ -25,5 +25,11 @@
 
     # System-scope build/runtime deps
     openssl
+
+    # .NET: SDK 10 + ASP.NET Core 9 runtime in one dotnet root
+    (dotnetCorePackages.combinePackages [
+      dotnetCorePackages.sdk_10_0
+      dotnetCorePackages.aspnetcore_9_0
+    ])
   ];
 }
