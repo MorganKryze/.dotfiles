@@ -73,8 +73,6 @@ in
       "imagemagick"
       # Jq: Lightweight and flexible command-line JSON processor.
       "jq"
-      # P7zip: Command-line version of the 7zip file archiver.
-      "p7zip"
       # Php: General-purpose scripting language especially suited to web development.
       "php"
       # Pkg-config: Helper tool used when compiling applications and libraries.
