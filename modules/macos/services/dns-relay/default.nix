@@ -19,14 +19,12 @@
   networking.dns = [ "127.0.0.1" ];
 
   launchd.daemons.dns-relay = {
+    # `command`, not ProgramArguments: nix-darwin wraps it in `/bin/wait4path /nix/store`. At boot
+    # launchd starts daemons before the Nix volume is mounted; a bare store path fails with
+    # exit 78 (EX_CONFIG), launchd throttles it, and with the DNS pointed here nothing resolves
+    # (measured 2026-12-03 after a restart).
+    command = "${pkgs.dnsproxy}/bin/dnsproxy --listen=127.0.0.1 --port=53 --upstream=https://1.1.1.1/dns-query --cache";
     serviceConfig = {
-      ProgramArguments = [
-        "${pkgs.dnsproxy}/bin/dnsproxy"
-        "--listen=127.0.0.1"
-        "--port=53"
-        "--upstream=https://1.1.1.1/dns-query"
-        "--cache"
-      ];
       RunAtLoad = true;
       KeepAlive = true;
       StandardErrorPath = "/var/log/dns-relay.log";
