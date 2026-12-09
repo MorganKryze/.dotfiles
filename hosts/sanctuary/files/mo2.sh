@@ -10,6 +10,7 @@ export SteamAppId=377160
 export WINEDLLOVERRIDES="xaudio2_7,x3daudio1_7=n,b"
 # NVIDIA DLSS / Reflex for Community Shaders
 export PROTON_ENABLE_NVAPI=1
+export PULSE_LATENCY_MSEC=60   # larger audio buffer: title music crackled while loading
 # On-screen counters, off by default. To show them, prefix the Steam launch options with
 # DXVK_HUD=fps,frametimes,gpuload,memory
 exec "$@"
