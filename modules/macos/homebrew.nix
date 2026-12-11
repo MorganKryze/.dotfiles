@@ -310,6 +310,8 @@ in
       "maccy"
       # Notion: All-in-one workspace.
       "notion"
+      # Opencloud: OpenCloud Desktop sync client.
+      "opencloud"
       # Raycast: Productivity tool.
       "raycast"
 
