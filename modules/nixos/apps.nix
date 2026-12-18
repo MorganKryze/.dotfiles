@@ -7,6 +7,9 @@
     # Claude Code moves weekly: unstable, bumped by nix-update
     pkgs-unstable.claude-code
     pkgs.bitwarden-desktop
+    # OpenCloud sync client (as on the Mac), with Dolphin overlay icons and menu
+    pkgs.opencloud-desktop
+    pkgs.opencloud-desktop-shell-integration-dolphin
     # communication
     pkgs.discord
     pkgs.signal-desktop
